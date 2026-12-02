@@ -1,8 +1,8 @@
 # Pinterest → сайт с AdSense → Amazon: стратегия контента в нише подарков (US)
 
-Подготовлено 02.12.2026. Работала команда из 4 исследователей: запросы, товары, фото-пины, видео-пины.
+Подготовлено 02.12.2026, обновлено по Pinterest Trends 02.12.2026. Работала команда из 4 исследователей: запросы, товары, фото-пины, видео-пины.
 
-> **Честно о данных.** Pinterest не публикует частотность запросов. Подтверждённые цифры есть примерно для 10 ключей, они помечены **[S]**. Остальное — оценки на основе объёмов Google (US, в месяц). Сам pinterest.com в облачной среде был заблокирован, поэтому живые счётчики сохранений получить не удалось. Перед запуском прогоните топ-40 ключей через Keyword Planner или Ahrefs и Pinterest Trends: на Pinterest пик бывает на 1–2 недели раньше, чем в Google.
+> **Честно о данных.** Pinterest не публикует частотность запросов. Цифры в разделах 2.1–2.3 — оценки по объёмам Google (US, в месяц), подтверждённые помечены **[S]**. 02.12.2026 добавлены данные Pinterest Trends (раздел 2.0): относительный объём запросов, пиковые недели и динамика год к году за 2 сезона. По ним обновлены приоритеты, календарь (раздел 7) и план (раздел 8). Где Google и Pinterest расходятся, ориентируйтесь на Pinterest.
 
 ---
 
@@ -24,6 +24,85 @@
 ---
 
 ## 2. Запросы: частотность и конкуренция
+
+### 2.0. Что показал Pinterest Trends (данные от 02.12.2026)
+
+Источник: Pinterest Trends, США, недельные данные с 01.12.2024 по 29.11.2026. Pinterest не даёт абсолютных чисел, поэтому ниже **индекс объёма**: средний недельный интерес за последний год, где **«gifts for him» = 100**. Индекс сравнивает запросы между собой только внутри Pinterest. Даты недель указаны по последнему дню недели (воскресенье). Для запросов со знаком «≈» точность ниже: они сильно больше опорного запроса, и при пересчёте теряется точность.
+
+**Пять главных выводов**
+
+1. **На Pinterest подарки ищут женщины, и ищут для конкретного человека.** «gifts for boyfriend» (717) в 7 раз больше, чем «gifts for him» (100), а «gifts for her» всего 49. Значит, основной ключ для мужской темы — **boyfriend**, а не him или men.
+2. **DIY и корзины — это отдельный огромный спрос.** «diy gifts for boyfriend» (123) почти равен «gifts for girlfriend» (131). «gift basket ideas» (373) входит в топ, а летом не падает ниже трети от пика. Pinterest подсказывает формулировки handmade / homemade / small gifts for boyfriend. Корзину можно собрать из товаров Amazon, поэтому это наш формат.
+3. **Хобби-подборки на Pinterest маленькие.** coffee lovers, bakers, gardeners, new moms, nurses дают по 5–6, book lovers 16. Их оставляем как длинный хвост, но не как приоритет недели 2.
+4. **Рождественский пик на Pinterest узкий и поздний.** Рост (25% от пика) начинается **2–16 ноября**, пик — **неделя 8–14 декабря** (him, her, boyfriend, girlfriend, friends, white elephant) или **15–21 декабря** (mom, dad, grandma, teachers, stocking stuffers, gift baskets, cheap christmas gifts). После 28 декабря интерес падает в 5–10 раз. Исключения, которые растут раньше, с августа–октября: gift ideas, gifts for boyfriend / girlfriend, diy gifts for boyfriend, gift basket ideas.
+5. **Всесезонные запросы растут год к году.** baby shower gift ideas (217, ×2.2 к прошлому году), housewarming gift ideas (54, ×1.5), birthday gifts (449, ×1.4) держат ровный спрос весь год и сглаживают доход между праздниками.
+
+**Индекс объёма и пики по запросам**
+
+| Запрос | Индекс | Пик (неделя до…) | Рост с (25% пика) | Вне сезона, % от пика | Ноябрь 2026 к ноябрю 2025 |
+|---|---|---|---|---|---|
+| gift ideas | 942 | 14 дек | 5 окт | 21% | ×1.1 |
+| gifts for boyfriend | 717 | 14 дек; 2-й пик 15 фев | 10 авг | 23% | ×0.7 |
+| birthday gifts | 449 | ровно весь год | — | 69% | ×1.4 |
+| easter basket ideas | ≈410 | 5 апр | 8 мар | 0% | — |
+| galentines | ≈400 | 15 фев | 11 янв | 0% | — (в основном вечеринки и эстетика, не подарки) |
+| gift basket ideas | 373 | 21 дек | 10 авг | 34% | ×0.9 |
+| graduation gift ideas | 289 | 24 мая | 19 апр | 3% | — |
+| gifts for mom | 277 | 21 дек | 23 ноя | 5% | ×1.2 |
+| mothers day gift ideas | ≈246 | 10 мая | 3 мая (рост с апреля) | 0% | — |
+| birthday gifts for boyfriend | 242 | ровно весь год | — | 65% | ×0.5 |
+| baby shower gift ideas | 217 | 7 июн | ровно весь год | 50% | ×2.2 |
+| gifts for dad | 137 | 21 дек | 16 ноя | 6% | ×0.9 |
+| gifts for girlfriend | 131 | 14 дек | 31 авг | 23% | ×0.6 |
+| diy gifts for boyfriend | 123 | 21 дек; 2-й пик 15 фев | 10 авг | 30% | ×0.9 |
+| gifts for him | 100 | 14 дек | 2–9 ноя | 14% | ×1.0 |
+| stocking stuffers for men | 98 | 21 дек | 23 ноя | 0% | ×0.5 |
+| gifts for friends | 90 | 14 дек | 9 ноя | 22% | ×1.3 |
+| fathers day gift ideas | ≈86 | 14 июн | 31 мая | 0% | — |
+| white elephant gifts | 72 | 14 дек | 30 ноя | 0% | ×0.8 |
+| bridesmaid gifts | 72 | ровно весь год | — | 60% | ×0.7 |
+| housewarming gift ideas | 54 | ровно весь год | — | 81% | ×1.5 |
+| gifts for grandma | 52 | 21 дек | 16 ноя | 6% | ×0.8 |
+| gifts for her | 49 | 14 дек | 9 ноя | 14% | ×0.9 |
+| christmas gifts for coworkers | 43 | 14 дек | 19 окт | 0% | ×0.4 |
+| valentines gifts for boyfriend | 42 | 15 фев | 11 янв | 0% | — |
+| christmas gift ideas for boyfriend | 41 | 14 дек | 2 ноя | 0% | ×0.9 |
+| christmas gifts for women | 40 | уже на пике (29 ноя 2026) | 2 ноя | 0% | **×3.7** |
+| gift baskets for men | 36 | 15 фев и 14 дек | 12 окт | 15% | ×0.5 |
+| gifts for women | 33 | 14 дек | 9 ноя | 12% | ×0.9 |
+| christmas gifts for dad | 31 | 21 дек | 9 ноя | 0% | ×0.9 |
+| christmas gift basket ideas | 30 | 14 дек | 2 ноя | 0% | ×0.9 |
+| stocking stuffers for teens | 26 | 21 дек | 9 ноя | 0% | ×0.3 |
+| cheap christmas gifts | 26 | 21 дек | 2 ноя | 2% | ×0.5 |
+| valentines gifts for him | 26 | 15 фев | 25 янв | 0% | — |
+| gifts for coworkers | 25 | 21 дек | 9 ноя | 3% | ×0.8 |
+| secret santa gifts | 23 | 7 дек | 16 ноя | 0% | ×0.8 |
+| valentines gifts for friends | 22 | 15 фев | 18 янв | 0% | — |
+| gift ideas for men | 21 | 14 дек | 9 ноя | 11% | ×1.3 |
+| gifts for teachers | 19 | 21 дек; 2-й пик 10 мая | 16 ноя | 10% | ×0.6 |
+| retirement gifts | 19 | 17 мая | ровно весь год | 38% | ×0.4 |
+| christmas gift ideas for mom | 18 | 21 дек | 9 ноя | 0% | ×0.8 |
+| gifts for book lovers | 16 | 14 дек | 9 ноя | 14% | ×0.8 |
+| christmas gifts for men | 13 | 14 дек | 9 ноя | 0% | ×1.2 |
+| valentines gifts for girlfriend | 12 | 15 фев | 25 янв | 0% | — |
+| stocking stuffers for adults | 9.5 | 14 дек | 9 ноя | 0% | ×0.3 |
+| anniversary gifts for boyfriend | 8.6 | ровно весь год | — | — | — |
+| last minute christmas gifts | 8.3 | 21–28 дек | 21 дек | 0% | ×1.0 |
+| gifts for nurses | 6.5 | 7 дек; 2-й пик 10 мая | 12 окт | 17% | ×0.8 |
+| teacher gift basket | 5.8 | 3 мая; 2-й пик 14 дек | 12 апр | 20% | ×1.2 |
+| gifts for coffee lovers / bakers / new moms / gardeners | 4.6–4.8 | 7–14 дек | 9–23 ноя | 10–33% | ×0.6–1.7 |
+| cheap gifts for boyfriend | 4 | 21 дек | 10 авг | 25% | ×0.5 |
+
+Запросы, которых в базе Pinterest Trends нет (слишком мало поисков): gifts for dad who has everything, gifts for mom who has everything, gifts for coworkers under $25, aesthetic gifts for teen girls, gifts for cat lovers, galentines gifts, last minute gifts for mom, secret santa gift ideas. Их можно ставить в заголовки как вторичные формулировки, но строить вокруг них статью не стоит.
+
+Формулировки, которые Pinterest сам подсказывает как связанные: homemade / handmade gifts for boyfriend, small gifts for boyfriend, sentimental gifts, card ideas for boyfriend, christmas gifts for coworkers / small christmas gifts for coworkers, cheap diy christmas gifts for coworkers, secret santa questionnaire, gift basket for boyfriend, gift basket ideas for women.
+
+**Что это меняет в приоритетах**
+
+- **Поднять:** gifts for boyfriend (вся линейка: christmas, valentines, birthday, diy, basket), gift basket ideas, christmas gifts for women (растёт ×3.7), gifts for mom, gifts for friends, baby shower и housewarming как всесезонная база.
+- **Оставить вторичными:** gifts for him, gifts for her, gift ideas for men. Ставить их в описание и второй строкой на пин, а в заголовок пина — boyfriend / mom / women.
+- **Опустить:** отдельные хаб-статьи по хобби (coffee, bakers, gardeners) и «who has everything». На Pinterest по ним почти нет поиска.
+- **Осторожно с падающими:** stocking stuffers for teens / adults (×0.3), christmas gifts for coworkers (×0.4), cheap christmas gifts (×0.5) в этом году набирают медленнее. Возможно, пик просто сдвинулся позже, но вкладываться в первую очередь в них не стоит.
 
 ### 2.1. Главные запросы: высокий спрос, но и высокая конкуренция
 
@@ -311,46 +390,60 @@
 
 ## 7. Календарь
 
-По данным Tailwind, начинать пинить нужно за **60–90 дней** до праздника. 45 дней — абсолютный минимум.
+Даты пиков ниже взяты из Pinterest Trends (США, сезон 2025–26) и перенесены на 2027 год. Пин набирает показы не сразу, поэтому публиковать нужно **за 3–6 недель до начала роста**, а не до пика. Tailwind советует начинать за 60–90 дней до праздника; данные Pinterest это подтверждают для «длинных» запросов (boyfriend, gift basket, diy), а для узких запросов хватает 4–6 недель.
 
-| Повод (2027) | Начать пинить | Пик активности |
-|---|---|---|
-| **Christmas / Secret Santa / white elephant / stocking stuffers** | авг–сен | 1 ноя – 20 дек; last minute 10–23 дек |
-| **Valentine's (14 фев)** | **сейчас, в декабре** | 10 янв – 10 фев |
-| Galentine's | дек–янв | фев |
-| Easter baskets (28 мар) | середина января | март |
-| Mother's Day (9 мая) | февраль | 15 апр – 8 мая |
-| Teacher Appreciation / Nurses Week (май) | фев–мар | конец апреля |
-| Graduation | март | май |
-| Father's Day (20 июн) | 1 апреля | 1–19 июня |
-| Свадьбы / подружки невесты | январь | май–сен |
-| Boss's Day (16 окт) | август | октябрь |
-| Birthday / anniversary / housewarming / baby shower / retirement | весь год | весь год; сглаживают доход AdSense между праздниками |
+| Повод (2027) | Публиковать первые пины | Рост на Pinterest начинается | Пиковая неделя |
+|---|---|---|---|
+| **Valentine's (вс, 14 фев)** | **до 20 декабря** | 11 янв (boyfriend, galentines), 18–25 янв (friends, him, girlfriend) | 8–14 фев |
+| Galentine's (13 фев) | до 20 декабря | 11 янв | 8–14 фев. Ищут вечеринки и эстетику, подарки — вторично |
+| Easter baskets (вс, 28 мар) | конец января | ~1 мар | 22–28 мар |
+| Teacher Appreciation Week (3–7 мая) | середина марта | ~12 апр | 3–9 мая (самый крупный весенний подарочный повод) |
+| Mother's Day (вс, 9 мая) | конец марта | середина апреля, резкий взлёт за 2 недели | 3–9 мая |
+| Retirement gifts | апрель | весь год | середина мая |
+| Graduation | середина марта | ~19 апр | 17–23 мая, держится до середины июня |
+| Father's Day (вс, 20 июн) | конец апреля | ~31 мая | 14–20 июня |
+| Baby shower | весь год | весь год | июнь, но вне пика держится на 50% |
+| Свадьбы / bridesmaid gifts | весь год | весь год | ровно, без выраженного пика |
+| Birthday / housewarming / anniversary | весь год | весь год | ровно; housewarming и birthday растут год к году |
+| **Christmas, широкие запросы** (gift ideas, boyfriend, girlfriend, diy, gift basket) | **август** | август–начало октября | 8–14 дек |
+| **Christmas, по получателю** (him, her, friends, women, men, coworkers) | сентябрь – начало октября | 2–16 ноября | 8–14 дек |
+| **Christmas, поздние** (mom, dad, grandma, teachers, stocking stuffers, cheap gifts) | октябрь | 16–23 ноября | 15–21 дек |
+| White elephant / secret santa | октябрь | 16–30 ноября | 1–14 дек (secret santa раньше всех) |
+| Last minute christmas gifts | конец ноября | 15 дек | 15–28 дек |
 
 ---
 
-## 8. План на ближайшие 2 недели (сейчас 2 декабря)
+## 8. План на ближайшие 2 недели (сейчас 2 декабря 2026)
 
-**Неделя 1: добираем остаток рождественского спроса и начинаем Валентинов день**
+Рождественский пик на Pinterest наступит через 1–3 недели. Новые пины успевают набрать показы только частично, поэтому рождественские усилия ставим на **поздние запросы** (пик 15–21 декабря), а основное время отдаём Валентинову дню: рост там начнётся 11 января, и пины, опубликованные в декабре, к этому моменту уже проиндексируются.
 
-- **Статьи** (4 штуки, все в последнюю минуту):
-  - «Gifts for Coworkers Under $25»
-  - «White Elephant Gifts Under $20»
-  - «Last Minute Gifts for Mom (Ships by Christmas)»
-  - «Stocking Stuffers for Teens»
-- **Пины:** 5 статичных (типы 1, 2, 5) и 1 видео (тип A) на каждую статью. Публиковать по 3–5 пинов в день.
-- **Валентинов день:** 2 статьи, «Valentines Gifts for Him» и «Galentines Gifts». Первые пины — сразу после публикации.
+**Неделя 1 (2–8 дек): поздний Рождественский спрос**
 
-**Неделя 2: закладываем вечнозелёную основу**
+- **Статьи** (4 штуки):
+  - «Christmas Gifts for Mom» (с блоком «ships by Christmas»): gifts for mom, индекс 277, пик 15–21 дек, растёт к прошлому году.
+  - «Christmas Gifts for Women Under $50»: растёт ×3.7 к прошлому году.
+  - «Stocking Stuffers for Men»: индекс 98, пик 15–21 дек.
+  - «Christmas Gift Basket Ideas for Him / for Her» (корзина из товаров Amazon): gift basket ideas, индекс 373.
+- **Пины:** типы 1, 2 и 4 (раскладка-корзина) и 1 видео (тип A) на каждую статью. 3–5 пинов в день.
+- «Gifts for Coworkers Under $25» и «White Elephant Gifts Under $20» делаем, только если останется время: пик white elephant уже 8–14 декабря, а coworkers в этом году слабее (×0.4–0.8).
 
-- **Хаб-статьи по увлечениям:** coffee lovers, new moms, gardeners, cat lovers, «dad who has everything», «birthday gifts for boyfriend».
-- **Пины:** пакет «5 + 2» на каждую, с публикацией растянутой на 4–6 недель.
+**Неделя 2 (9–15 дек): Валентинов день и last minute**
+
+- **Статьи Валентинова дня:**
+  - «Valentines Gifts for Boyfriend» (главная: 42, в 1.6 раза больше, чем «for him»)
+  - «DIY / Handmade Valentines Gifts for Boyfriend» плюс подборка товаров для них (наборы для скрапбука, open when letters, фото-принтер Instax)
+  - «Valentines Gift Basket for Him»
+  - «Valentines Gifts for Friends / Galentines Gift Ideas»
+- **Last minute:** «Last Minute Christmas Gifts (Ships by Dec 24)» — пик 15–28 декабря, публиковать сразу.
+- **Пины Валентинова дня:** пакет «5 + 2» на каждую статью, публикацию растянуть до конца января.
 
 **Дальше:**
 
-- 3–4 новые статьи в неделю.
-- 2–3 свежих пина в день.
-- Раз в месяц смотрим в Pinterest Analytics, какие пины дают **переходы на сайт** (а не показы), и делаем 3–5 новых вариаций победителей.
+- Январь: Easter baskets и Teacher Appreciation (крупнейший весенний повод).
+- Февраль–март: Mother's Day, Graduation.
+- Всесезонная база по 1–2 статьи в неделю: birthday gifts for boyfriend, baby shower gift ideas, housewarming gift ideas, anniversary gifts for boyfriend, gift basket ideas for women / for men.
+- Хобби-подборки (coffee lovers, gardeners, bakers) — после всего перечисленного: на Pinterest по ним мало поиска.
+- 2–3 свежих пина в день; раз в месяц смотрим в Pinterest Analytics, какие пины дают **переходы на сайт**, и делаем 3–5 вариаций победителей.
 
 **Метрики:**
 
