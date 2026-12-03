@@ -123,7 +123,14 @@ def image_urls(cell):
     return re.findall(r"https?://\S+", cell or "")
 
 
-def build_prompt(row, n_refs, style):
+def picked(row, n):
+    """Indices (0-based) of the products used as references: --pick or the first n."""
+    total = len(image_urls(row["product_image_urls_in_upload_order"]))
+    idx = row.get("_pick") or list(range(total))
+    return [i for i in idx if i < total][:n]
+
+
+def build_prompt(row, idx, style):
     p = (row.get("prompt_video_ingredients") or "").strip()
     if "Prompt:" in p:  # drop "Ingredients / Elements: attach Images 1–3 (product photos)."
         p = p.split("Prompt:", 1)[1].strip()
@@ -132,7 +139,8 @@ def build_prompt(row, n_refs, style):
             p = HAND_ACTION_RE.sub(PEOPLE_ACTION, p)
         else:
             p = p.rstrip(".") + ". In frame: " + PEOPLE_ACTION + "."
-    names = [x.strip() for x in (row.get("product_names") or "").split("|") if x.strip()][:n_refs]
+    all_names = [x.strip() for x in (row.get("product_names") or "").split("|")]
+    names = [all_names[i] for i in idx if i < len(all_names) and all_names[i]]
     if names:
         refs = " ".join(f"Reference {i + 1} = {n}." for i, n in enumerate(names))
         p = f"{refs} {p}"
@@ -141,10 +149,11 @@ def build_prompt(row, n_refs, style):
 
 # ---------------------------------------------------------------- pipeline
 
-def download_refs(row, folder, n):
+def download_refs(row, folder, idx):
     folder.mkdir(parents=True, exist_ok=True)
     paths = []
-    for i, url in enumerate(image_urls(row["product_image_urls_in_upload_order"])[:n], 1):
+    urls = image_urls(row["product_image_urls_in_upload_order"])
+    for i, url in ((k + 1, urls[k]) for k in idx):
         ext = Path(url.split("?")[0]).suffix or ".jpg"
         dst = folder / f"image{i}{ext}"
         if not dst.exists() or dst.stat().st_size == 0:
@@ -207,9 +216,9 @@ def process(row, key, args, state, lock_save):
     if st.get("status") == "done" and not args.force:
         log(f"#{order} already done, skip")
         return
-    n = MAX_REFS[args.model]
-    refs = download_refs(row, args.out / "refs" / f"{int(order):03d}", n)
-    prompt = build_prompt(row, len(refs), args.style)
+    idx = picked(row, MAX_REFS[args.model])
+    refs = download_refs(row, args.out / "refs" / f"{int(order):03d}", idx)
+    prompt = build_prompt(row, idx, args.style)
     if args.dry_run:
         log(f"#{order} {row['title']}\n    refs: {[p.name for p in refs]}\n    prompt: {prompt}\n")
         return
@@ -247,6 +256,7 @@ def main():
     ap.add_argument("--out", type=Path, default=HERE / "output")
     ap.add_argument("--all", action="store_true", help="all pins, not only the video ones")
     ap.add_argument("--only", help="pin numbers (column order), e.g. 4,9,14")
+    ap.add_argument("--pick", help="which products of a pin to use, e.g. '33:1,2,3;40:1,3,4' (1-based)")
     ap.add_argument("--limit", type=int, help="process at most N pins")
     ap.add_argument("--style", choices=["products", "people"], default="products",
                     help="people = a person shows the products instead of a hand")
@@ -271,6 +281,11 @@ def main():
         rows = [r for r in rows if r["type"].lower().startswith("видео")]
     if args.limit:
         rows = rows[: args.limit]
+    for part in filter(None, (args.pick or "").split(";")):
+        pin, nums = part.split(":")
+        for r in rows:
+            if r["order"] == pin.strip():
+                r["_pick"] = [int(x) - 1 for x in nums.split(",")]
     if not rows:
         sys.exit("no pins selected")
 
