@@ -165,6 +165,24 @@ def download_refs(row, folder, idx):
     return paths
 
 
+def make_person(key, prompt, dst):
+    """Generate a reference photo of a person once (Nano Banana Pro) and cache it."""
+    if dst.exists() and dst.stat().st_size:
+        return dst
+    body, ctype = multipart({"prompt": prompt, "aspect_ratio": "IMAGE_ASPECT_RATIO_PORTRAIT",
+                             "number_of_images": "1", "model": "nano_banana_pro"}, [])
+    code, js = api_json("POST", "/v2/veo/create-image", key, body=body, headers={"Content-Type": ctype})
+    if code not in (200, 201, 202):
+        raise RuntimeError(f"person image failed {code}: {js}")
+    task_id = js.get("id") or (js.get("histories") or [{}])[0].get("id")
+    res = wait_task(key, task_id, 10, 600)
+    if res.get("status") != "completed" or not res.get("file_urls"):
+        raise RuntimeError(f"person image failed: {res.get('error')}")
+    code, data = http("GET", res["file_urls"][0], timeout=300)
+    dst.write_bytes(data)
+    return dst
+
+
 def submit(key, refs, prompt, args):
     fields = {
         "prompt": prompt,
@@ -211,14 +229,23 @@ def save_videos(urls, base):
 def process(row, key, args, state, lock_save):
     order = row["order"]
     name = f"{int(order):03d}-{slug(row['title'])}" + ("-people" if args.style == "people" else "") \
+        + ("-person" if args.person else "") \
         + ("" if args.model == "veo" else f"-{args.model}")
     st = state.get(name, {})
     if st.get("status") == "done" and not args.force:
         log(f"#{order} already done, skip")
         return
-    idx = picked(row, MAX_REFS[args.model])
+    n_refs = MAX_REFS[args.model] - (1 if args.person else 0)
+    idx = picked(row, n_refs)
     refs = download_refs(row, args.out / "refs" / f"{int(order):03d}", idx)
     prompt = build_prompt(row, idx, args.style)
+    if args.prompt:
+        prompt = args.prompt
+    if args.person:
+        if args.dry_run:
+            log(f"#{order} person image prompt: {args.person}")
+        else:
+            refs = [make_person(key, args.person, args.out / "refs" / f"{int(order):03d}" / "person.png")] + refs
     if args.dry_run:
         log(f"#{order} {row['title']}\n    refs: {[p.name for p in refs]}\n    prompt: {prompt}\n")
         return
@@ -256,6 +283,8 @@ def main():
     ap.add_argument("--out", type=Path, default=HERE / "output")
     ap.add_argument("--all", action="store_true", help="all pins, not only the video ones")
     ap.add_argument("--only", help="pin numbers (column order), e.g. 4,9,14")
+    ap.add_argument("--person", help="prompt for a generated person photo, added as the first reference")
+    ap.add_argument("--prompt", help="video prompt that replaces the one from the CSV (use with --only)")
     ap.add_argument("--pick", help="which products of a pin to use, e.g. '33:1,2,3;40:1,3,4' (1-based)")
     ap.add_argument("--limit", type=int, help="process at most N pins")
     ap.add_argument("--style", choices=["products", "people"], default="products",
