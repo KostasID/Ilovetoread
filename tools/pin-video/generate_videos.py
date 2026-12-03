@@ -46,6 +46,7 @@ PEOPLE_ACTION = (
     "picks up the products one by one, holds each toward the camera for a moment and sets it down, "
     "natural handheld UGC feel"
 )
+AUDIO_LINE = "Audio: soft calm instrumental background music only, no dialogue, no voices, no singing, no lyrics."
 HAND_ACTION_RE = re.compile(r"a hand slowly places them one by one into frame", re.I)
 
 
@@ -184,6 +185,8 @@ def make_person(key, prompt, dst):
 
 
 def submit(key, refs, prompt, args):
+    if "Audio:" not in prompt:  # Veo invents sound; voices often trip its audio safety filter
+        prompt = prompt.rstrip() + " " + AUDIO_LINE
     fields = {
         "prompt": prompt,
         "aspect_ratio": "VIDEO_ASPECT_RATIO_PORTRAIT",
@@ -258,7 +261,8 @@ def process(row, key, args, state, lock_save):
     res = wait_task(key, task_id, args.poll, args.max_wait)
     if res.get("status") == "completed" and res.get("file_urls"):
         files = save_videos(res["file_urls"], args.out / "videos" / name)
-        state[name] = {"status": "done", "task_id": task_id, "files": files, "prompt": prompt}
+        state[name] = {"status": "done", "task_id": task_id, "files": files,
+                       "file_urls": res["file_urls"], "prompt": prompt}
         log(f"#{order} ready: {', '.join(files)}")
     elif res.get("status") == "timeout":
         log(f"#{order} still processing, run the script again later to pick it up")
@@ -333,9 +337,18 @@ def main():
         with lock:
             _save()
 
+    initial = json.loads(json.dumps(state))
+
     def _save():
-        tmp = state_file.with_suffix(".tmp")
-        tmp.write_text(json.dumps(state, ensure_ascii=False, indent=1))
+        # merge with what other runs wrote meanwhile, so parallel runs don't erase each other
+        disk = json.loads(state_file.read_text()) if state_file.exists() else {}
+        mine = {k for k, v in state.items() if v != initial.get(k)}  # entries this run changed
+        disk.update({k: state[k] for k in mine if k in state})
+        others = {k: v for k, v in disk.items() if k not in mine}
+        state.update(others)
+        initial.update(json.loads(json.dumps(others)))
+        tmp = state_file.with_suffix(f".{os.getpid()}.tmp")
+        tmp.write_text(json.dumps(disk, ensure_ascii=False, indent=1))
         tmp.replace(state_file)
 
     before = None
