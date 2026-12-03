@@ -46,6 +46,15 @@ PEOPLE_ACTION = (
     "picks up the products one by one, holds each toward the camera for a moment and sets it down, "
     "natural handheld UGC feel"
 )
+# Kostas' rule (03.12.2026): the product can never change, neither its printed text nor its colors.
+PRODUCT_LOCK = (
+    "PRODUCT LOCK: every product is the exact real item from its reference image and must not change "
+    "in any frame. Keep its printed text, labels, logo and brand name letter for letter, in the same "
+    "font, size and position; never add, remove, rewrite, translate or blur any text on the product. "
+    "Keep every color of the product exactly as in the reference: no recoloring, tinting, color grading "
+    "or lighting that shifts its colors. Keep its shape, proportions, materials, pattern and packaging. "
+    "The product does not morph, melt or deform while it moves. Only the scene, props, camera and light around it change."
+)
 AUDIO_LINE = "Audio: soft calm instrumental background music only, no dialogue, no voices, no singing, no lyrics."
 HAND_ACTION_RE = re.compile(r"a hand slowly places them one by one into frame", re.I)
 
@@ -185,6 +194,8 @@ def make_person(key, prompt, dst):
 
 
 def submit(key, refs, prompt, args):
+    if "PRODUCT LOCK:" not in prompt:  # always, also for a custom --prompt
+        prompt = prompt.rstrip() + " " + PRODUCT_LOCK
     if "Audio:" not in prompt:  # Veo invents sound; voices often trip its audio safety filter
         prompt = prompt.rstrip() + " " + AUDIO_LINE
     fields = {
